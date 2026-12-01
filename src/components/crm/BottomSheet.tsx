@@ -20,7 +20,7 @@ export function BottomSheet({ open, onClose, title, children, className, wide }:
           aria-describedby={undefined}
           style={{ transform: dy ? `translateY(${dy}px)` : undefined, transition: start.current === null ? "transform 0.25s" : "none" }}
           className={cn(
-            "pb-safe fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full flex-col rounded-t-[28px] border border-b-0 bg-card shadow-2xl outline-hidden duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
+            "pb-safe fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[92dvh] w-full flex-col rounded-t-[28px] border border-b-0 bg-card shadow-sheet botanical-sheet outline-hidden duration-300 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
             wide ? "max-w-2xl" : "max-w-lg",
           )}
         >

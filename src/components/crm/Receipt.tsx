@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Loader2, Printer, Send, MessageCircle } from "lucide-react";
 import { toast } from "sonner";
@@ -81,9 +82,9 @@ export function ReceiptActions({ sale }: { sale: Sale }) {
   const btn = "flex h-12 flex-col items-center justify-center gap-0.5 rounded-xl border bg-card text-xs font-bold transition active:scale-95 disabled:opacity-60";
   return (
     <div className="grid grid-cols-3 gap-2">
-      <button onClick={() => printReceipt(sale, cust?.name, seller)} className={btn}><Printer className="size-4" />Печать</button>
-      <button disabled={!!busy} onClick={() => share("wa")} className={`${btn} text-[#25D366]`}>{busy === "wa" ? <Loader2 className="size-4 animate-spin" /> : <MessageCircle className="size-4" />}WhatsApp PDF</button>
-      <button disabled={!!busy} onClick={() => share("tg")} className={`${btn} text-[#229ED9]`}>{busy === "tg" ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}Telegram PDF</button>
+      <Button variant="bare" size="bare" onClick={() => printReceipt(sale, cust?.name, seller)} className={btn}><Printer className="size-4" />Печать</Button>
+      <Button variant="bare" size="bare" disabled={!!busy} onClick={() => share("wa")} className={`${btn} text-success`}>{busy === "wa" ? <Loader2 className="size-4 animate-spin" /> : <MessageCircle className="size-4" />}WhatsApp PDF</Button>
+      <Button variant="bare" size="bare" disabled={!!busy} onClick={() => share("tg")} className={`${btn} text-primary`}>{busy === "tg" ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}Telegram PDF</Button>
     </div>
   );
 }

@@ -1,3 +1,7 @@
+import canopy from "@/assets/botanical-canopy.jpg";
+import { useInterfaceSound } from "@/lib/sound";
+import { SoundButton } from "./SoundButton";
+import { Button } from "@/components/ui/button";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Boxes, Cctv, LayoutGrid, LogOut, MoreHorizontal, Package, Receipt, Settings, ShoppingCart, Users, Lock } from "lucide-react";
@@ -18,6 +22,7 @@ const NAV = [
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
+  useInterfaceSound();
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const user = useUser();
@@ -38,7 +43,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-2xl bg-warning-soft text-warning"><Lock className="size-8" /></div>
           <h1 className="text-2xl font-extrabold">Доступ скоро откроется</h1>
           <p className="mt-2 text-sm text-muted-foreground">{user.name}, роль «{ROLE_LABEL[user.role]}» пока в разработке. Полный доступ есть у администратора.</p>
-          <button onClick={logout} className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 font-bold text-primary-foreground"><LogOut className="size-4" /> Выйти</button>
+          <Button variant="bare" size="bare" onClick={logout} className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 font-bold text-primary-foreground"><LogOut className="size-4" /> Выйти</Button>
         </div>
       </div>
     );
@@ -47,9 +52,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const initials = user.name.split(" ").map((x) => x[0]).join("").slice(0, 2);
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="app-shell min-h-dvh bg-background">
+      <div className="workspace-canopy" aria-hidden="true"><img src={canopy} width={1536} height={512} alt="" /></div>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r bg-sidebar p-4 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r bg-sidebar p-4 lg:flex botanical-sidebar">
         <Link to="/" className="mb-8 flex items-center gap-3 px-2">
           <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-primary text-primary-foreground shadow-glow"><Cctv className="size-5" /></div>
           <div><div className="font-extrabold leading-tight">Мой склад</div><div className="text-xs text-muted-foreground">Видеонаблюдение</div></div>
@@ -64,11 +70,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="flex items-center gap-3 rounded-2xl border p-3">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground">{initials}</div>
           <div className="min-w-0 flex-1"><div className="truncate text-sm font-bold">{user.name}</div><div className="text-xs text-muted-foreground">{ROLE_LABEL[user.role]}</div></div>
-          <button onClick={logout} aria-label="Выйти" className="text-muted-foreground hover:text-destructive"><LogOut className="size-4" /></button>
+          <Button variant="bare" size="bare" onClick={logout} aria-label="Выйти" className="text-muted-foreground hover:text-destructive"><LogOut className="size-4" /></Button>
         </div>
       </aside>
 
-      <div className="lg:pl-64">
+      <div className="relative lg:pl-64">
       <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
           <Link to="/" className="flex items-center gap-2 lg:invisible">
@@ -76,7 +82,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <span className="font-extrabold">Мой склад</span>
           </Link>
           <div className="flex items-center gap-2">
-            <ThemeButton />
+            <SoundButton /><ThemeButton />
             <Link to="/settings" className="flex size-10 items-center justify-center rounded-xl bg-accent text-sm font-bold text-accent-foreground lg:hidden">{initials}</Link>
           </div>
         </div>
@@ -103,9 +109,9 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             ),
           )}
-          <button onClick={() => setMore(true)} className={cn("flex flex-col items-center gap-0.5 text-[11px] font-semibold", ["/stock", "/customers", "/settings"].some(isActive) ? "text-primary" : "text-muted-foreground")}>
+          <Button variant="bare" size="bare" onClick={() => setMore(true)} className={cn("flex flex-col items-center gap-0.5 text-[11px] font-semibold", ["/stock", "/customers", "/settings"].some(isActive) ? "text-primary" : "text-muted-foreground")}>
             <MoreHorizontal className="size-5" /> Ещё
-          </button>
+          </Button>
         </div>
       </nav>
       <BottomSheet open={more} onClose={() => setMore(false)} title="Разделы">

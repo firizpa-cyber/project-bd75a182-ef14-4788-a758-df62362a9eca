@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Banknote, CreditCard, Receipt, RotateCcw, Smartphone, User } from "lucide-react";
@@ -49,7 +50,7 @@ function Sales() {
           {list.map((s) => {
             const Icon = payIcon[s.payment];
             return (
-              <button key={s.id} onClick={() => setOpen(s)} className={cn("grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-3 text-left transition hover:bg-muted/50", s.cancelled && "opacity-50")}>
+              <Button variant="bare" size="bare" key={s.id} onClick={() => setOpen(s)} className={cn("grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-3 text-left transition hover:bg-muted/50", s.cancelled && "opacity-50")}>
                 <div className="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground"><Icon className="size-5" /></div>
                 <div className="min-w-0">
                   <div className="truncate font-semibold">№{s.number} · {s.items.length === 1 ? s.items[0]?.name : `${s.items.length} товара`}</div>
@@ -59,7 +60,7 @@ function Sales() {
                   <div className={cn("font-bold", s.cancelled && "line-through")}>{money(s.total)}</div>
                   {s.cancelled && <div className="text-xs font-semibold text-destructive">Возврат</div>}
                 </div>
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -85,7 +86,7 @@ function Sales() {
               <div className="flex justify-between text-xl font-extrabold"><span>Итого</span><span>{money(open.total)}</span></div>
               <ReceiptActions sale={open} />
               {!open.cancelled ? (
-                <button onClick={() => { actions.cancelSale(open.id); toast.success("Возврат оформлен, товар вернулся на склад"); setOpen(null); }} className="flex h-12 items-center justify-center gap-2 rounded-xl border font-bold text-destructive"><RotateCcw className="size-4" /> Оформить возврат</button>
+                <Button variant="bare" size="bare" onClick={() => { actions.cancelSale(open.id); toast.success("Возврат оформлен, товар вернулся на склад"); setOpen(null); }} className="flex h-12 items-center justify-center gap-2 rounded-xl border font-bold text-destructive"><RotateCcw className="size-4" /> Оформить возврат</Button>
               ) : <p className="text-center text-sm font-semibold text-destructive">Возврат оформлен</p>}
             </>
           )}

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { LayoutGrid, List, Percent, Plus, Search, Trash2, Package } from "lucide-react";
@@ -34,15 +35,15 @@ function Products() {
   return (
     <div>
       <PageHeader title="Товары" subtitle={`${data.products.length} позиций`} action={
-        <button onClick={() => setEdit({ ...blank })} className="flex h-11 items-center gap-2 rounded-xl bg-gradient-primary px-4 font-bold text-primary-foreground shadow-glow active:scale-95"><Plus className="size-5" /><span className="hidden sm:inline">Добавить</span></button>
+        <Button variant="bare" size="bare" onClick={() => setEdit({ ...blank })} className="flex h-11 items-center gap-2 rounded-xl bg-gradient-primary px-4 font-bold text-primary-foreground shadow-glow active:scale-95"><Plus className="size-5" /><span className="hidden sm:inline">Добавить</span></Button>
       } />
       <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-2">
         <div className="relative">
           <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
           <input className={fieldCls + " pl-10"} placeholder="Поиск" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        <button onClick={() => setReprice(true)} aria-label="Изменить цены" className="flex h-11 items-center gap-2 rounded-xl border bg-card px-3 text-sm font-semibold"><Percent className="size-4" /><span className="hidden sm:inline">Цены</span></button>
-        <button onClick={() => setView(view === "grid" ? "list" : "grid")} aria-label="Вид" className="flex size-11 items-center justify-center rounded-xl border bg-card">{view === "grid" ? <List className="size-4" /> : <LayoutGrid className="size-4" />}</button>
+        <Button variant="bare" size="bare" onClick={() => setReprice(true)} aria-label="Изменить цены" className="flex h-11 items-center gap-2 rounded-xl border bg-card px-3 text-sm font-semibold"><Percent className="size-4" /><span className="hidden sm:inline">Цены</span></Button>
+        <Button variant="bare" size="bare" onClick={() => setView(view === "grid" ? "list" : "grid")} aria-label="Вид" className="flex size-11 items-center justify-center rounded-xl border bg-card">{view === "grid" ? <List className="size-4" /> : <LayoutGrid className="size-4" />}</Button>
       </div>
       <div className="mb-4"><Chips value={cat} onChange={setCat} items={[{ id: "all" as const, label: "Все" }, ...CATEGORIES]} /></div>
 
@@ -50,7 +51,7 @@ function Products() {
       {view === "grid" ? (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {list.map((p, i) => (
-            <button key={p.id} onClick={() => setEdit(p)} className="flex animate-rise flex-col overflow-hidden rounded-2xl border bg-card text-left shadow-soft transition hover:-translate-y-0.5 hover:shadow-glow" style={{ animationDelay: `${Math.min(i, 12) * 25}ms` }}>
+            <Button variant="bare" size="bare" key={p.id} onClick={() => setEdit(p)} className="flex animate-rise flex-col overflow-hidden rounded-2xl border bg-card text-left shadow-soft transition hover:-translate-y-0.5 hover:shadow-glow" style={{ animationDelay: `${Math.min(i, 12) * 25}ms` }}>
               <div className="relative border-b"><Thumb src={p.image} alt={p.name} className="aspect-square w-full" /><span className="absolute left-2 top-2"><StockBadge p={p} /></span></div>
               <div className="p-3">
                 <div className="truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{p.brand}</div>
@@ -58,17 +59,17 @@ function Products() {
                 <div className="mt-2 font-extrabold">{money(p.price)}</div>
                 <div className="text-xs text-success">+{Math.round(((p.price - p.cost) / (p.cost || 1)) * 100)}% наценка</div>
               </div>
-            </button>
+            </Button>
           ))}
         </div>
       ) : (
         <div className="divide-y overflow-hidden rounded-2xl border bg-card shadow-soft">
           {list.map((p) => (
-            <button key={p.id} onClick={() => setEdit(p)} className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-3 text-left hover:bg-muted/50">
+            <Button variant="bare" size="bare" key={p.id} onClick={() => setEdit(p)} className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-3 text-left hover:bg-muted/50">
               <Thumb src={p.image} alt={p.name} className="size-12 rounded-xl" />
               <div className="min-w-0"><div className="truncate font-semibold">{p.name}</div><div className="truncate text-xs text-muted-foreground">{p.sku} · {catLabel(p.category)}</div></div>
               <div className="text-right"><div className="font-bold">{money(p.price)}</div><StockBadge p={p} /></div>
-            </button>
+            </Button>
           ))}
         </div>
       )}
@@ -124,8 +125,8 @@ function ProductSheet({ value, onClose }: { value: (Omit<Product, "id"> & { id?:
           {field("Характеристики через запятую", <input className={fieldCls} value={specs} onChange={(e) => setSpecs(e.target.value)} placeholder="4 Мп, PoE, ИК 30 м" />)}
           {field("Ссылка на фото", <input className={fieldCls} value={f.image} onChange={(e) => upd("image", e.target.value)} placeholder="https://..." />)}
           <div className="flex gap-2 pt-2">
-            {f.id && <button onClick={() => { actions.deleteProduct(f.id!); toast("Товар удалён"); onClose(); }} aria-label="Удалить" className="flex size-12 shrink-0 items-center justify-center rounded-xl border text-destructive"><Trash2 className="size-5" /></button>}
-            <button onClick={save} className="h-12 flex-1 rounded-xl bg-gradient-primary font-bold text-primary-foreground shadow-glow">Сохранить</button>
+            {f.id && <Button variant="bare" size="bare" onClick={() => { actions.deleteProduct(f.id!); toast("Товар удалён"); onClose(); }} aria-label="Удалить" className="flex size-12 shrink-0 items-center justify-center rounded-xl border text-destructive"><Trash2 className="size-5" /></Button>}
+            <Button variant="bare" size="bare" onClick={save} className="h-12 flex-1 rounded-xl bg-gradient-primary font-bold text-primary-foreground shadow-glow">Сохранить</Button>
           </div>
         </div>
     </BottomSheet>
@@ -143,11 +144,11 @@ function RepriceDialog({ open, onClose, products }: { open: boolean; onClose: ()
           {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
         </select>
         <div className="grid grid-cols-4 gap-2">
-          {[-10, -5, 5, 10].map((v) => <button key={v} onClick={() => setPct(v)} className={cn("h-11 rounded-xl border font-bold", pct === v && "border-primary bg-accent text-accent-foreground")}>{v > 0 ? "+" : ""}{v}%</button>)}
+          {[-10, -5, 5, 10].map((v) => <Button variant="bare" size="bare" key={v} onClick={() => setPct(v)} className={cn("h-11 rounded-xl border font-bold", pct === v && "border-primary bg-accent text-accent-foreground")}>{v > 0 ? "+" : ""}{v}%</Button>)}
         </div>
         <input className={fieldCls} type="number" value={pct} onChange={(e) => setPct(Number(e.target.value))} aria-label="Процент" />
         <p className="text-sm text-muted-foreground">Затронет {ids.length} товаров. Цены округлятся до 5 смн.</p>
-        <button onClick={() => { actions.repriceBy(ids, pct); toast.success(`Цены изменены на ${pct}%`); onClose(); }} className="h-12 rounded-xl bg-gradient-primary font-bold text-primary-foreground">Применить</button>
+        <Button variant="bare" size="bare" onClick={() => { actions.repriceBy(ids, pct); toast.success(`Цены изменены на ${pct}%`); onClose(); }} className="h-12 rounded-xl bg-gradient-primary font-bold text-primary-foreground">Применить</Button>
     </BottomSheet>
   );
 }

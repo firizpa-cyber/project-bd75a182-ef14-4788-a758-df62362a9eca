@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Phone, Plus, Search, Trash2, Users } from "lucide-react";
@@ -35,7 +36,7 @@ function Customers() {
   return (
     <div>
       <PageHeader title="Клиенты" subtitle={`${data.customers.length} в базе`} action={
-        <button onClick={() => setEdit({ name: "", phone: "+992 ", note: "" })} className="flex h-11 items-center gap-2 rounded-xl bg-gradient-primary px-4 font-bold text-primary-foreground shadow-glow active:scale-95"><Plus className="size-5" /><span className="hidden sm:inline">Добавить</span></button>
+        <Button variant="bare" size="bare" onClick={() => setEdit({ name: "", phone: "+992 ", note: "" })} className="flex h-11 items-center gap-2 rounded-xl bg-gradient-primary px-4 font-bold text-primary-foreground shadow-glow active:scale-95"><Plus className="size-5" /><span className="hidden sm:inline">Добавить</span></Button>
       } />
       <div className="relative mb-4"><Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" /><input className={fieldCls + " pl-10"} placeholder="Имя или телефон" value={q} onChange={(e) => setQ(e.target.value)} /></div>
       {list.length === 0 ? <Empty icon={Users} text="Клиентов нет" /> : (
@@ -43,7 +44,7 @@ function Customers() {
           {list.map((c, i) => {
             const s = stats.get(c.id);
             return (
-              <button key={c.id} onClick={() => setEdit(c)} className="animate-rise rounded-2xl border bg-card p-4 text-left shadow-soft transition hover:-translate-y-0.5 hover:border-primary" style={{ animationDelay: `${i * 30}ms` }}>
+              <Button variant="bare" size="bare" key={c.id} onClick={() => setEdit(c)} className="animate-rise rounded-2xl border bg-card p-4 text-left shadow-soft transition hover:-translate-y-0.5 hover:border-primary" style={{ animationDelay: `${i * 30}ms` }}>
                 <div className="mb-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
                   <div className="flex size-11 items-center justify-center rounded-full bg-gradient-primary font-bold text-primary-foreground">{c.name.replace(/[«»"]/g, "").split(" ").map((x) => x[0]).join("").slice(0, 2)}</div>
                   <div className="min-w-0"><div className="truncate font-bold">{c.name}</div><div className="flex items-center gap-1 truncate text-xs text-muted-foreground"><Phone className="size-3" />{c.phone}</div></div>
@@ -54,7 +55,7 @@ function Customers() {
                   <div><div className="text-sm font-bold">{s ? dateShort(s.last) : "—"}</div><div className="text-[10px] text-muted-foreground">Последний</div></div>
                 </div>
                 {c.note && <div className="mt-2 inline-block rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">{c.note}</div>}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -76,8 +77,8 @@ function CustomerDialog({ value, onClose }: { value: Draft | Customer | null; on
             <input className={fieldCls} type="tel" placeholder="Телефон" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
             <input className={fieldCls} placeholder="Заметка" value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />
             <div className="flex gap-2">
-              {f.id && <button aria-label="Удалить" onClick={() => { actions.deleteCustomer(f.id!); toast("Клиент удалён"); onClose(); }} className="flex size-12 items-center justify-center rounded-xl border text-destructive"><Trash2 className="size-5" /></button>}
-              <button onClick={() => { if (!f.name.trim()) { toast.error("Введите имя"); return; } actions.saveCustomer({ ...f }); toast.success("Сохранено"); onClose(); }} className="h-12 flex-1 rounded-xl bg-gradient-primary font-bold text-primary-foreground">Сохранить</button>
+              {f.id && <Button variant="bare" size="bare" aria-label="Удалить" onClick={() => { actions.deleteCustomer(f.id!); toast("Клиент удалён"); onClose(); }} className="flex size-12 items-center justify-center rounded-xl border text-destructive"><Trash2 className="size-5" /></Button>}
+              <Button variant="bare" size="bare" onClick={() => { if (!f.name.trim()) { toast.error("Введите имя"); return; } actions.saveCustomer({ ...f }); toast.success("Сохранено"); onClose(); }} className="h-12 flex-1 rounded-xl bg-gradient-primary font-bold text-primary-foreground">Сохранить</Button>
             </div>
           </>
         )}

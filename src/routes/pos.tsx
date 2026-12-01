@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -74,9 +75,9 @@ function Pos() {
             <Thumb src={p.image} alt={p.name} className="size-12 rounded-lg" />
             <div className="min-w-0"><div className="truncate text-sm font-semibold">{p.name}</div><div className="text-sm font-bold text-primary">{money(p.price * qty)}</div></div>
             <div className="flex items-center gap-1">
-              <button aria-label="Меньше" onClick={() => add(p.id, -1)} className="flex size-8 items-center justify-center rounded-lg bg-muted active:scale-90">{qty === 1 ? <Trash2 className="size-3.5 text-destructive" /> : <Minus className="size-3.5" />}</button>
+              <Button variant="bare" size="bare" aria-label="Меньше" onClick={() => add(p.id, -1)} className="flex size-8 items-center justify-center rounded-lg bg-muted active:scale-90">{qty === 1 ? <Trash2 className="size-3.5 text-destructive" /> : <Minus className="size-3.5" />}</Button>
               <span className="w-6 text-center text-sm font-bold">{qty}</span>
-              <button aria-label="Больше" onClick={() => add(p.id)} className="flex size-8 items-center justify-center rounded-lg bg-muted active:scale-90"><Plus className="size-3.5" /></button>
+              <Button variant="bare" size="bare" aria-label="Больше" onClick={() => add(p.id)} className="flex size-8 items-center justify-center rounded-lg bg-muted active:scale-90"><Plus className="size-3.5" /></Button>
             </div>
           </div>
         ))}
@@ -91,15 +92,15 @@ function Pos() {
         </div>
         <div className="grid grid-cols-3 gap-2">
           {PAY.map((p) => (
-            <button key={p.id} onClick={() => setPay(p.id)} className={cn("flex flex-col items-center gap-1 rounded-xl border py-2 text-xs font-semibold transition", pay === p.id ? "border-primary bg-accent text-accent-foreground" : "text-muted-foreground")}>
+            <Button variant="bare" size="bare" key={p.id} onClick={() => setPay(p.id)} className={cn("flex flex-col items-center gap-1 rounded-xl border py-2 text-xs font-semibold transition", pay === p.id ? "border-primary bg-accent text-accent-foreground" : "text-muted-foreground")}>
               <p.icon className="size-4" /> {p.label}
-            </button>
+            </Button>
           ))}
         </div>
         {discount > 0 && <div className="flex justify-between text-sm text-muted-foreground"><span>Без скидки</span><span className="line-through">{money(sum)}</span></div>}
-        <button disabled={!lines.length} onClick={checkout} className="flex h-14 w-full items-center justify-between rounded-2xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow transition active:scale-[0.98] disabled:opacity-40 disabled:shadow-none">
+        <Button variant="bare" size="bare" disabled={!lines.length} onClick={checkout} className="flex h-14 w-full items-center justify-between rounded-2xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow transition active:scale-[0.98] disabled:opacity-40 disabled:shadow-none">
           <span>Оплатить</span><span className="text-lg">{money(total)}</span>
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -111,21 +112,21 @@ function Pos() {
         <div className="relative mb-3">
           <Search className="absolute left-3 top-3.5 size-4 text-muted-foreground" />
           <input className={fieldCls + " h-12 pl-10"} placeholder="Поиск по названию или артикулу" value={q} onChange={(e) => setQ(e.target.value)} />
-          {q && <button aria-label="Очистить" onClick={() => setQ("")} className="absolute right-3 top-3.5 text-muted-foreground"><X className="size-4" /></button>}
+          {q && <Button variant="bare" size="bare" aria-label="Очистить" onClick={() => setQ("")} className="absolute right-3 top-3.5 text-muted-foreground"><X className="size-4" /></Button>}
         </div>
         <div className="mb-4"><Chips value={cat} onChange={setCat} items={[{ id: "all" as const, label: "Все" }, ...CATEGORIES]} /></div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {list.map((p) => {
             const inCart = cart[p.id] ?? 0;
             return (
-              <button key={p.id} disabled={p.stock === 0} onClick={() => add(p.id)} className={cn("group relative overflow-hidden rounded-2xl border bg-card text-left shadow-soft transition active:scale-[0.97] disabled:opacity-45", inCart && "border-primary ring-3 ring-primary/20")}>
+              <Button variant="bare" size="bare" key={p.id} disabled={p.stock === 0} onClick={() => add(p.id)} className={cn("group relative overflow-hidden rounded-2xl border bg-card text-left shadow-soft transition active:scale-[0.97] disabled:opacity-45", inCart && "border-primary ring-3 ring-primary/20")}>
                 <Thumb src={p.image} alt={p.name} className="aspect-[4/3] w-full" />
                 {inCart > 0 && <span className="absolute right-2 top-2 flex size-7 animate-rise items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-glow">{inCart}</span>}
                 <div className="p-3">
                   <div className="line-clamp-2 min-h-10 text-sm font-semibold leading-5">{p.name}</div>
                   <div className="mt-1 flex items-center justify-between gap-2"><span className="font-extrabold">{money(p.price)}</span><span className="text-xs text-muted-foreground">{p.stock ? `${p.stock} шт` : "нет"}</span></div>
                 </div>
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -140,9 +141,9 @@ function Pos() {
       {/* Портал в body: внутри main с animate-rise position:fixed не работает */}
       {count > 0 &&
         createPortal(
-          <button onClick={() => setOpen(true)} className="fixed inset-x-4 bottom-20 z-40 flex h-14 animate-rise items-center justify-between rounded-2xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow lg:hidden">
+          <Button variant="bare" size="bare" onClick={() => setOpen(true)} className="fixed inset-x-4 bottom-20 z-40 flex h-14 animate-rise items-center justify-between rounded-2xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow lg:hidden">
             <span className="flex items-center gap-2"><ShoppingCart className="size-5" /> {count} шт</span><span>{money(total)}</span>
-          </button>,
+          </Button>,
           document.body,
         )}
       <BottomSheet open={open} onClose={() => setOpen(false)} title={`Чек · ${count} шт`}>
@@ -154,7 +155,7 @@ function Pos() {
           <p className="text-lg font-bold">Продажа №{done?.number}</p>
           <p className="text-3xl font-extrabold">{money(done?.total ?? 0)}</p>
           {(() => { const s = data.sales.find((x) => x.number === done?.number); return s ? <ReceiptActions sale={s} /> : null; })()}
-          <button onClick={() => setDone(null)} className="mt-2 h-12 rounded-xl bg-primary font-bold text-primary-foreground">Новая продажа</button>
+          <Button variant="bare" size="bare" onClick={() => setDone(null)} className="mt-2 h-12 rounded-xl bg-primary font-bold text-primary-foreground">Новая продажа</Button>
       </BottomSheet>
     </div>
   );

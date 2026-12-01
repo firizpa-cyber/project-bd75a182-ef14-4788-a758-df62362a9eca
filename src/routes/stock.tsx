@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { ArrowDownLeft, ArrowUpRight, Boxes, History, MinusCircle, PackagePlus, Plus, Search, Trash2 } from "lucide-react";
@@ -22,9 +23,9 @@ function Stock() {
       <PageHeader title="Склад" subtitle="Остатки и движение" />
       <div className="mb-5 grid grid-cols-4 gap-1 rounded-2xl bg-muted p-1">
         {([["left", "Остатки", Boxes], ["in", "Приёмка", PackagePlus], ["out", "Списание", MinusCircle], ["log", "История", History]] as const).map(([id, label, Icon]) => (
-          <button key={id} onClick={() => setTab(id)} className={cn("flex flex-col items-center gap-1 rounded-xl py-2 text-xs font-bold transition sm:flex-row sm:justify-center sm:text-sm", tab === id ? "bg-card text-foreground shadow-soft" : "text-muted-foreground")}>
+          <Button variant="bare" size="bare" key={id} onClick={() => setTab(id)} className={cn("flex flex-col items-center gap-1 rounded-xl py-2 text-xs font-bold transition sm:flex-row sm:justify-center sm:text-sm", tab === id ? "bg-card text-foreground shadow-soft" : "text-muted-foreground")}>
             <Icon className="size-4" /> {label}
-          </button>
+          </Button>
         ))}
       </div>
       <div key={tab} className="animate-rise">
@@ -98,7 +99,7 @@ function Receive() {
           <option value="">Выберите товар…</option>
           {products.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.stock} шт)</option>)}
         </select>
-        <button onClick={addLine} disabled={!pid} aria-label="Добавить" className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground disabled:opacity-40"><Plus className="size-5" /></button>
+        <Button variant="bare" size="bare" onClick={addLine} disabled={!pid} aria-label="Добавить" className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground disabled:opacity-40"><Plus className="size-5" /></Button>
       </div>
       {lines.length === 0 ? <Empty icon={PackagePlus} text="Добавьте товары поставки" /> : (
         <div className="space-y-2">
@@ -111,7 +112,7 @@ function Receive() {
                 <div className="mb-2 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2">
                   <Thumb src={p.image} alt={p.name} className="size-9 rounded-lg" />
                   <div className="truncate text-sm font-semibold">{p.name}</div>
-                  <button aria-label="Убрать" onClick={() => setLines(lines.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-destructive"><Trash2 className="size-4" /></button>
+                  <Button variant="bare" size="bare" aria-label="Убрать" onClick={() => setLines(lines.filter((_, j) => j !== i))} className="text-muted-foreground hover:text-destructive"><Trash2 className="size-4" /></Button>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   <label><span className="text-xs text-muted-foreground">Кол-во</span><input className={fieldCls} type="number" inputMode="numeric" value={l.qty} onChange={(e) => set("qty", Number(e.target.value))} /></label>
@@ -121,7 +122,7 @@ function Receive() {
             );
           })}
           <input className={fieldCls} placeholder="Поставщик или комментарий" value={note} onChange={(e) => setNote(e.target.value)} />
-          <button onClick={submit} className="flex h-12 w-full items-center justify-between rounded-xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow"><span>Принять на склад</span><span>{money(total)}</span></button>
+          <Button variant="bare" size="bare" onClick={submit} className="flex h-12 w-full items-center justify-between rounded-xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow"><span>Принять на склад</span><span>{money(total)}</span></Button>
         </div>
       )}
     </Panel>
@@ -142,7 +143,7 @@ function WriteOff() {
       </select>
       <Chips value={reason} onChange={setReason} items={["Брак", "Повреждение", "Пересорт", "Для монтажа"].map((x) => ({ id: x, label: x }))} />
       <input className={fieldCls} type="number" inputMode="numeric" min={1} value={qty} onChange={(e) => setQty(Number(e.target.value))} aria-label="Количество" />
-      <button disabled={!p || qty < 1 || qty > (p?.stock ?? 0)} onClick={() => { actions.writeOff(pid, qty, reason); toast.success("Списано"); setPid(""); setQty(1); }} className="h-12 w-full rounded-xl bg-destructive font-bold text-destructive-foreground disabled:opacity-40">Списать</button>
+      <Button variant="bare" size="bare" disabled={!p || qty < 1 || qty > (p?.stock ?? 0)} onClick={() => { actions.writeOff(pid, qty, reason); toast.success("Списано"); setPid(""); setQty(1); }} className="h-12 w-full rounded-xl bg-destructive font-bold text-destructive-foreground disabled:opacity-40">Списать</Button>
     </Panel>
   );
 }

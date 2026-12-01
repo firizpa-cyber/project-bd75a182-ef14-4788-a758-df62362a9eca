@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -16,7 +17,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 }
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn("rounded-2xl border bg-card p-4 shadow-soft md:p-5", className)}>{children}</div>;
+  return <div className={cn("surface-panel rounded-xl border bg-card p-4 shadow-soft md:p-5", className)}>{children}</div>;
 }
 
 const tones = {
@@ -28,7 +29,7 @@ const tones = {
 
 export function Stat({ icon: Icon, label, value, hint, tone = "primary", delay = 0 }: { icon: LucideIcon; label: string; value: string; hint?: string; tone?: keyof typeof tones; delay?: number }) {
   return (
-    <div className="animate-rise rounded-2xl border bg-card p-4 shadow-soft" style={{ animationDelay: `${delay}ms` }}>
+    <div className="stat-card animate-rise rounded-xl border bg-card p-4 shadow-soft" style={{ animationDelay: `${delay}ms` }}>
       <div className={cn("mb-3 inline-flex size-10 items-center justify-center rounded-xl", tones[tone])}>
         <Icon className="size-5" />
       </div>
@@ -47,7 +48,7 @@ export function StockBadge({ p }: { p: Pick<Product, "stock" | "minStock"> }) {
 
 export function Thumb({ src, alt, className }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={cn("overflow-hidden bg-white", className)}>
+    <div className={cn("overflow-hidden bg-product-photo", className)}>
       <img src={src} alt={alt} loading="lazy" className="size-full object-contain p-[6%]" />
     </div>
   );
@@ -57,7 +58,7 @@ export function Chips<T extends string>({ value, onChange, items }: { value: T; 
   return (
     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] md:mx-0 md:flex-wrap md:px-0">
       {items.map((i) => (
-        <button
+        <Button variant="bare" size="bare"
           key={i.id}
           onClick={() => onChange(i.id)}
           className={cn(
@@ -66,7 +67,7 @@ export function Chips<T extends string>({ value, onChange, items }: { value: T; 
           )}
         >
           {i.label}
-        </button>
+        </Button>
       ))}
     </div>
   );
