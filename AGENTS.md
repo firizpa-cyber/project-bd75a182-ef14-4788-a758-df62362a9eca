@@ -36,6 +36,3 @@ use the editor.
 - Bump the store key version in `store.ts` when seed data changes. Why: old localStorage would hide new seed.
 - All dialogs use `src/components/crm/BottomSheet.tsx` (slides up from the bottom, swipe to close); never use centered Dialog or side Sheet. Why: user wants one modern bottom-sheet style.
 - Currency comes from `CURRENCY` in `src/lib/format.ts`; never hard-code it in components.
-
-- Shared visual treatment lives in CSS semantic tokens and the common Button (bare variant preserves dense card/table layouts); botanical illustrations remain decorative, so workflow content stays readable.
-- Interface audio is browser-only, opt-in, and mounted once in AppShell; the shared sound toggle persists preference without adding backend dependencies.

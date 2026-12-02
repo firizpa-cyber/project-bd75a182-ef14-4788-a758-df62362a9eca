@@ -42,8 +42,8 @@ function Dashboard() {
 
   return (
     <div className="space-y-5">
-      <div className="dashboard-greeting">
-        <p className="mb-2 text-sm text-muted-foreground">{new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}</p>
+      <div>
+        <p className="text-sm text-muted-foreground">{new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}</p>
         <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">{greet}, {user?.name.split(" ")[0]} 👋</h1>
       </div>
 
@@ -87,13 +87,13 @@ function Dashboard() {
         <Panel>
           <div className="mb-3 flex items-center justify-between"><h2 className="font-bold">Хиты продаж</h2><span className="text-xs text-muted-foreground">30 дней</span></div>
           <div className="space-y-3">
-            {s.topList.map(({ p, q }, i) => p ? (
-              <div key={p.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
-                <div className="relative"><Thumb src={p.image} alt={p.name} className="size-11 rounded-xl" /><span className="absolute -left-1 -top-1 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">{i + 1}</span></div>
-                <div className="min-w-0"><div className="truncate text-sm font-semibold">{p.name}</div><div className="text-xs text-muted-foreground">{money(p.price)}</div></div>
+            {s.topList.map(({ p, q }, i) => (
+              <div key={p!.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+                <div className="relative"><Thumb src={p!.image} alt={p!.name} className="size-11 rounded-xl" /><span className="absolute -left-1 -top-1 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">{i + 1}</span></div>
+                <div className="min-w-0"><div className="truncate text-sm font-semibold">{p!.name}</div><div className="text-xs text-muted-foreground">{money(p!.price)}</div></div>
                 <div className="text-sm font-bold">{q} шт</div>
               </div>
-            ) : null)}
+            ))}
           </div>
         </Panel>
       </div>

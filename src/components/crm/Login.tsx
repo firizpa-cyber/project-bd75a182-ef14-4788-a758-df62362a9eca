@@ -1,46 +1,60 @@
 import { useState } from "react";
-import { ArrowRight, Cctv, Eye, EyeOff, LockKeyhole, ShieldCheck, UserRound } from "lucide-react";
+import { Cctv, Eye, EyeOff, LogIn } from "lucide-react";
 import { login, USERS, ROLE_LABEL } from "@/lib/auth";
-import { Button } from "@/components/ui/button";
-import bird from "@/assets/botanical-bird.jpg";
+import { fieldCls } from "./ui";
 import { ThemeButton } from "./ThemeButton";
-import { SoundButton } from "./SoundButton";
 
 export function Login() {
   const [l, setL] = useState("");
   const [p, setP] = useState("");
   const [show, setShow] = useState(false);
   const [err, setErr] = useState("");
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!login(l, p)) setErr("Неверный логин или пароль");
   };
+
   return (
-    <div className="login-page">
-      <img className="login-art" src={bird} alt="Зелёная птица среди листвы" width={1536} height={1024} />
-      <div className="login-veil" />
-      <header className="login-header">
-        <div className="flex items-center gap-3"><span className="brand-mark"><Cctv className="size-6" /></span><div><div className="text-lg font-extrabold">Мой склад</div><div className="text-xs text-muted-foreground">Техника и видеонаблюдение</div></div></div>
-        <div className="flex gap-2"><SoundButton /><ThemeButton /></div>
-      </header>
-      <main className="login-content animate-rise">
-        <div className="mb-7">
-          <span className="mb-4 inline-flex items-center gap-2 text-xs font-bold uppercase text-primary"><span className="size-2 rounded-full bg-success" /> Рабочее пространство</span>
-          <h1 className="login-title">С возвращением<span className="text-primary">.</span></h1>
-          <p className="mt-3 text-sm text-muted-foreground">Хороший день начинается с порядка.</p>
+    <div className="relative flex min-h-dvh items-center justify-center bg-background p-4">
+      <div className="absolute right-4 top-4"><ThemeButton /></div>
+      <div className="w-full max-w-sm animate-rise">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <div className="mb-4 flex size-16 items-center justify-center rounded-2xl bg-gradient-primary text-primary-foreground shadow-glow">
+            <Cctv className="size-8" />
+          </div>
+          <h1 className="text-3xl font-extrabold tracking-tight">Мой склад</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Магазин техники и видеонаблюдения</p>
         </div>
-        <form onSubmit={submit} className="space-y-5">
-          <label className="block"><span className="mb-2 block text-xs font-bold">Логин</span><div className="relative"><UserRound className="absolute left-4 top-4 size-4 text-muted-foreground" /><input className="login-input pl-11" value={l} onChange={(e) => { setL(e.target.value); setErr(""); }} autoComplete="username" placeholder="Ваш логин" required /></div></label>
-          <label className="block"><span className="mb-2 block text-xs font-bold">Пароль</span><div className="relative"><LockKeyhole className="absolute left-4 top-4 size-4 text-muted-foreground" /><input className="login-input pl-11 pr-12" type={show ? "text" : "password"} value={p} onChange={(e) => { setP(e.target.value); setErr(""); }} autoComplete="current-password" placeholder="Ваш пароль" required /><Button variant="bare" size="bare" type="button" aria-label={show ? "Скрыть пароль" : "Показать пароль"} title={show ? "Скрыть пароль" : "Показать пароль"} onClick={() => setShow(!show)} className="absolute right-2 top-2 flex size-9 items-center justify-center rounded-lg text-muted-foreground">{show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</Button></div></label>
-          {err && <p role="alert" className="text-sm font-medium text-destructive">{err}</p>}
-          <Button type="submit" className="h-13 w-full justify-between rounded-xl px-5 font-bold"><span>Войти в мой склад</span><ArrowRight /></Button>
+        <form onSubmit={submit} className="space-y-3 rounded-3xl border bg-card p-5 shadow-soft">
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-semibold text-muted-foreground">Логин</span>
+            <input className={fieldCls} value={l} onChange={(e) => { setL(e.target.value); setErr(""); }} autoComplete="username" placeholder="admin" />
+          </label>
+          <label className="block">
+            <span className="mb-1.5 block text-xs font-semibold text-muted-foreground">Пароль</span>
+            <div className="relative">
+              <input className={fieldCls + " pr-11"} type={show ? "text" : "password"} value={p} onChange={(e) => { setP(e.target.value); setErr(""); }} autoComplete="current-password" placeholder="••••••" />
+              <button type="button" aria-label="Показать пароль" onClick={() => setShow(!show)} className="absolute right-1 top-1 flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground">
+                {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              </button>
+            </div>
+          </label>
+          {err && <p className="text-sm font-medium text-destructive">{err}</p>}
+          <button className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-primary font-bold text-primary-foreground shadow-glow transition active:scale-[0.98]">
+            <LogIn className="size-4" /> Войти
+          </button>
         </form>
-        <div className="mt-8 border-t pt-5">
-          <p className="mb-3 text-xs font-semibold text-muted-foreground">Демо-доступ</p>
-          <div className="space-y-2">{USERS.map((u) => <Button variant="bare" size="bare" key={u.id} type="button" onClick={() => { setL(u.login); setP(u.password); setErr(""); }} className="demo-user grid min-h-14 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5 text-left"><span className="flex size-9 items-center justify-center rounded-lg bg-accent text-accent-foreground">{u.role === "admin" ? <ShieldCheck className="size-4" /> : <UserRound className="size-4" />}</span><span className="min-w-0"><span className="block text-xs font-bold">{ROLE_LABEL[u.role]}</span><span className="block truncate text-[11px] text-muted-foreground">{u.login} / {u.password}</span></span><span className="text-[10px] font-bold text-muted-foreground">{u.role === "admin" ? "Полный доступ" : "Скоро"}</span></Button>)}</div>
+        <div className="mt-5 space-y-2">
+          <p className="text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground">Демо-доступ</p>
+          {USERS.map((u) => (
+            <button key={u.id} onClick={() => { setL(u.login); setP(u.password); setErr(""); }} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-xl border bg-card px-4 py-2.5 text-left text-sm transition hover:border-primary">
+              <span className="min-w-0 truncate"><b>{ROLE_LABEL[u.role]}</b> <span className="text-muted-foreground">· {u.login} / {u.password}</span></span>
+              {u.role === "admin" ? <span className="rounded-full bg-success-soft px-2 py-0.5 text-[10px] font-bold text-success">Полный</span> : <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-bold text-muted-foreground">Скоро</span>}
+            </button>
+          ))}
         </div>
-      </main>
-      <footer className="login-footer"><ShieldCheck className="size-3.5" /> Мой склад · Всё на своём месте</footer>
+      </div>
     </div>
   );
 }

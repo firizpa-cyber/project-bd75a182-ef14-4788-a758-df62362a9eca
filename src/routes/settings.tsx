@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { LogOut, Moon, RotateCcw, Sun, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
@@ -23,13 +22,13 @@ function Settings() {
       <Panel className="flex items-center gap-4">
         <div className="flex size-14 items-center justify-center rounded-2xl bg-gradient-primary text-lg font-bold text-primary-foreground">{user?.name.split(" ").map((x) => x[0]).join("")}</div>
         <div className="min-w-0 flex-1"><div className="truncate text-lg font-bold">{user?.name}</div><div className="text-sm text-muted-foreground">{user && ROLE_LABEL[user.role]} · {user?.login}</div></div>
-        <Button variant="bare" size="bare" onClick={logout} className="flex h-10 items-center gap-2 rounded-xl border px-3 text-sm font-semibold text-destructive"><LogOut className="size-4" /> Выйти</Button>
+        <button onClick={logout} className="flex h-10 items-center gap-2 rounded-xl border px-3 text-sm font-semibold text-destructive"><LogOut className="size-4" /> Выйти</button>
       </Panel>
       <Panel>
         <h2 className="mb-3 font-bold">Оформление</h2>
         <div className="grid grid-cols-2 gap-2">
           {[{ d: false, label: "Светлая", Icon: Sun }, { d: true, label: "Тёмная", Icon: Moon }].map(({ d, label, Icon }) => (
-            <Button variant="bare" size="bare" key={label} onClick={() => dark !== d && toggle()} className={cn("flex h-14 items-center justify-center gap-2 rounded-xl border font-semibold transition", dark === d && "border-primary bg-accent text-accent-foreground")}><Icon className="size-5" /> {label}</Button>
+            <button key={label} onClick={() => dark !== d && toggle()} className={cn("flex h-14 items-center justify-center gap-2 rounded-xl border font-semibold transition", dark === d && "border-primary bg-accent text-accent-foreground")}><Icon className="size-5" /> {label}</button>
           ))}
         </div>
       </Panel>
@@ -47,7 +46,7 @@ function Settings() {
       <Panel>
         <h2 className="mb-1 font-bold">Демо-данные</h2>
         <p className="mb-3 text-sm text-muted-foreground">Все изменения хранятся в этом браузере.</p>
-        <Button variant="bare" size="bare" onClick={() => { if (confirm("Вернуть исходные демо-данные? Ваши изменения будут удалены.")) { actions.reset(); toast.success("Данные сброшены"); } }} className="flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold"><RotateCcw className="size-4" /> Сбросить</Button>
+        <button onClick={() => { if (confirm("Вернуть исходные демо-данные? Ваши изменения будут удалены.")) { actions.reset(); toast.success("Данные сброшены"); } }} className="flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold"><RotateCcw className="size-4" /> Сбросить</button>
       </Panel>
     </div>
   );
