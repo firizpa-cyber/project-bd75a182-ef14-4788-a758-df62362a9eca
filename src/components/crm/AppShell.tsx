@@ -9,6 +9,7 @@ import { BottomSheet } from "./BottomSheet";
 import { SoundButton } from "./SoundButton";
 import { NatureBackground } from "./NatureBackground";
 import { installSoundEffects } from "@/lib/sound";
+import fern from "@/assets/nature/fern.webp";
 
 const NAV = [
   { to: "/", label: "Главная", icon: LayoutGrid },
@@ -53,19 +54,20 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="relative isolate min-h-dvh">
       <NatureBackground leaves={7} />
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r bg-sidebar/75 p-4 backdrop-blur-xl lg:flex">
-        <Link to="/" className="mb-8 flex items-center gap-3 px-2">
-          <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-primary text-primary-foreground shadow-glow"><Cctv className="size-5" /></div>
-          <div><div className="font-extrabold leading-tight">Мой склад</div><div className="text-xs text-muted-foreground">Видеонаблюдение</div></div>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r bg-sidebar/85 p-4 shadow-[8px_0_35px_-30px_oklch(0.3_0.08_160/0.3)] backdrop-blur-xl lg:flex">
+        <Link to="/" className="mb-9 flex items-center gap-3 px-2 pt-2">
+          <div className="login-brand-mark flex size-11 items-center justify-center overflow-hidden rounded-2xl"><img src={fern} alt="" className="h-10 w-6 rotate-[-28deg] object-contain" /></div>
+          <div><div className="font-extrabold leading-tight tracking-tight">мой склад<span className="text-primary">.</span></div><div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">ваш бизнес в порядке</div></div>
         </Link>
+        <div className="mb-2 px-3 text-[10px] font-extrabold uppercase tracking-[0.15em] text-muted-foreground/70">Рабочее пространство</div>
         <nav className="flex flex-1 flex-col gap-1">
           {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all", isActive(n.to) ? "bg-primary text-primary-foreground shadow-glow" : "text-muted-foreground hover:bg-sidebar-accent hover:text-foreground")}>
-              <n.icon className="size-5" /> {n.label}
+            <Link key={n.to} to={n.to} className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-all", isActive(n.to) ? "bg-gradient-primary text-primary-foreground shadow-glow" : "text-muted-foreground hover:translate-x-1 hover:bg-sidebar-accent hover:text-foreground")}>
+              <n.icon className="size-[19px]" /> {n.label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3 rounded-2xl border p-3">
+        <div className="flex items-center gap-3 rounded-2xl border bg-card/70 p-3 shadow-soft">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-bold text-accent-foreground">{initials}</div>
           <div className="min-w-0 flex-1"><div className="truncate text-sm font-bold">{user.name}</div><div className="text-xs text-muted-foreground">{ROLE_LABEL[user.role]}</div></div>
           <button onClick={logout} aria-label="Выйти" className="text-muted-foreground hover:text-destructive"><LogOut className="size-4" /></button>
@@ -73,12 +75,13 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="lg:pl-64">
-      <header className="sticky top-0 z-20 border-b bg-background/60 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
-          <Link to="/" className="flex items-center gap-2 lg:invisible">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-primary text-primary-foreground"><Cctv className="size-5" /></div>
-            <span className="font-extrabold">Мой склад</span>
+          <Link to="/" className="flex items-center gap-2 lg:hidden">
+            <div className="login-brand-mark flex size-9 items-center justify-center overflow-hidden rounded-xl"><img src={fern} alt="" className="h-8 w-5 rotate-[-28deg] object-contain" /></div>
+            <span className="font-extrabold tracking-tight">мой склад<span className="text-primary">.</span></span>
           </Link>
+          <div className="hidden text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground lg:block">Ваше пространство для работы</div>
           <div className="flex items-center gap-2">
             <SoundButton />
             <ThemeButton />
@@ -116,7 +119,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <BottomSheet open={more} onClose={() => setMore(false)} title="Разделы">
           <div className="grid grid-cols-3 gap-3">
             {[NAV[4], NAV[5], NAV[6]].map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setMore(false)} className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-4 text-sm font-semibold">
+              <Link key={n.to} to={n.to} data-sound="nav" onClick={() => setMore(false)} className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-4 text-sm font-semibold shadow-soft">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-accent-foreground"><n.icon className="size-5" /></span>
                 {n.label}
               </Link>
