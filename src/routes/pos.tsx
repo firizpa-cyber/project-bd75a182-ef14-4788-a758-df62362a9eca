@@ -12,6 +12,7 @@ import { Chips, Empty, fieldCls, Thumb } from "@/components/crm/ui";
 import { BottomSheet } from "@/components/crm/BottomSheet";
 import { cn } from "@/lib/utils";
 import { ReceiptActions } from "@/components/crm/Receipt";
+import { payment } from "@/lib/sound";
 
 export const Route = createFileRoute("/pos")({
   head: () => pageHead("Касса", "Быстрая продажа товаров"),
@@ -62,6 +63,7 @@ function Pos() {
     if (!lines.length || !user) return;
     const items: SaleItem[] = lines.map((l) => ({ productId: l.p.id, name: l.p.name, qty: l.qty, price: l.p.price, cost: l.p.cost }));
     const number = actions.sell(items, discount, pay, customer || undefined, user.id);
+    if (number > 0) payment();
     setDone({ number, total });
     setCart({}); setDiscount(0); setCustomer(""); setOpen(false);
   };
@@ -97,7 +99,7 @@ function Pos() {
           ))}
         </div>
         {discount > 0 && <div className="flex justify-between text-sm text-muted-foreground"><span>Без скидки</span><span className="line-through">{money(sum)}</span></div>}
-        <button disabled={!lines.length} onClick={checkout} className="flex h-14 w-full items-center justify-between rounded-2xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow transition active:scale-[0.98] disabled:opacity-40 disabled:shadow-none">
+        <button data-sound="none" disabled={!lines.length} onClick={checkout} className="flex h-14 w-full items-center justify-between rounded-2xl bg-gradient-primary px-5 font-bold text-primary-foreground shadow-glow transition active:scale-[0.98] disabled:opacity-40 disabled:shadow-none">
           <span>Оплатить</span><span className="text-lg">{money(total)}</span>
         </button>
       </div>
@@ -132,7 +134,7 @@ function Pos() {
         {list.length === 0 && <Empty icon={Search} text="Ничего не найдено" />}
       </div>
 
-      <aside className="sticky top-20 hidden h-[calc(100dvh-7rem)] rounded-2xl border bg-card p-4 shadow-soft lg:block">
+      <aside data-sound="click" className="sticky top-20 hidden h-[calc(100dvh-7rem)] rounded-2xl border bg-card p-4 shadow-soft lg:block">
         <h2 className="mb-3 flex items-center gap-2 font-bold"><ShoppingCart className="size-5" /> Чек {count > 0 && <span className="rounded-full bg-accent px-2 text-xs text-accent-foreground">{count}</span>}</h2>
         <div className="h-[calc(100%-2.5rem)]">{cartView}</div>
       </aside>
