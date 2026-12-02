@@ -36,3 +36,5 @@ use the editor.
 - Bump the store key version in `store.ts` when seed data changes. Why: old localStorage would hide new seed.
 - All dialogs use `src/components/crm/BottomSheet.tsx` (slides up from the bottom, swipe to close); never use centered Dialog or side Sheet. Why: user wants one modern bottom-sheet style.
 - Currency comes from `CURRENCY` in `src/lib/format.ts`; never hard-code it in components.
+- Visual theme: green nature "bird" style — tokens in `src/styles.css`, `NatureBackground` (blobs + falling leaves) behind login and AppShell, illustration `src/assets/nature/green_bird.webp.asset.json`. Why: user chose this look for the whole app.
+- Sounds are synthesized with WebAudio in `src/lib/sound.ts` (tap on every button, bird/wind ambience, success); toggle via `SoundButton`, stored in localStorage. Why: no audio files to host, user can mute.

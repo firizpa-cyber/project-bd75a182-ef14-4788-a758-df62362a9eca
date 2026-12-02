@@ -6,6 +6,9 @@ import { cn } from "@/lib/utils";
 import { Login } from "./Login";
 import { ThemeButton } from "./ThemeButton";
 import { BottomSheet } from "./BottomSheet";
+import { SoundButton } from "./SoundButton";
+import { NatureBackground } from "./NatureBackground";
+import { installSoundEffects } from "@/lib/sound";
 
 const NAV = [
   { to: "/", label: "Главная", icon: LayoutGrid },
@@ -19,7 +22,7 @@ const NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  useEffect(() => { setReady(true); installSoundEffects(); }, []);
   const user = useUser();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const [more, setMore] = useState(false);
@@ -47,9 +50,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const initials = user.name.split(" ").map((x) => x[0]).join("").slice(0, 2);
 
   return (
-    <div className="min-h-dvh bg-background">
+    <div className="relative isolate min-h-dvh">
+      <NatureBackground leaves={7} />
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r bg-sidebar p-4 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r bg-sidebar/75 p-4 backdrop-blur-xl lg:flex">
         <Link to="/" className="mb-8 flex items-center gap-3 px-2">
           <div className="flex size-10 items-center justify-center rounded-xl bg-gradient-primary text-primary-foreground shadow-glow"><Cctv className="size-5" /></div>
           <div><div className="font-extrabold leading-tight">Мой склад</div><div className="text-xs text-muted-foreground">Видеонаблюдение</div></div>
@@ -69,13 +73,14 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="lg:pl-64">
-      <header className="sticky top-0 z-20 border-b bg-background/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-20 border-b bg-background/60 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 md:px-6">
           <Link to="/" className="flex items-center gap-2 lg:invisible">
             <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-primary text-primary-foreground"><Cctv className="size-5" /></div>
             <span className="font-extrabold">Мой склад</span>
           </Link>
           <div className="flex items-center gap-2">
+            <SoundButton />
             <ThemeButton />
             <Link to="/settings" className="flex size-10 items-center justify-center rounded-xl bg-accent text-sm font-bold text-accent-foreground lg:hidden">{initials}</Link>
           </div>
